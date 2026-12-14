@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AprendIA · Apps de asignatura diseñadas para aprender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf7;--ink:#15211f;--mut:#56645f;--line:#d9e0dd;--pan:#eef4f2;--tea:#0b6e63;--acc:#c2410c;--bad:#b3261e;--W:1280px;--H:720px}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#1b2523;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#deck{position:fixed;inset:0;display:grid;place-items:center}
+.slide{position:absolute;width:var(--W);height:var(--H);background:var(--bg);padding:64px 80px 56px;display:none;flex-direction:column;transform-origin:center;overflow:hidden}
+.slide.on{display:flex}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:60px;max-width:20ch}
+h2{font-size:42px;margin-bottom:26px;max-width:24ch}
+.k{color:var(--tea);font-weight:600;font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+p,li{font-size:23px;line-height:1.45}
+p+p{margin-top:14px}
+.mut{color:var(--mut)}
+.small{font-size:17px}
+.src{margin-top:auto;font-size:15px;color:var(--mut);padding-top:14px}
+.src a{color:var(--mut)}
+a{color:var(--tea)}
+b{font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--pan);border-radius:12px;padding:22px 24px;border-top:4px solid var(--tea)}
+.card.acc{border-top-color:var(--acc)}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p,.card li{font-size:19px}
+ul{padding-left:1.1em}li+li{margin-top:8px}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:96px;font-weight:700;line-height:1;color:var(--tea)}
+.big.bad{color:var(--bad)}
+.quote{font-family:"Source Serif 4",Georgia,serif;font-size:40px;line-height:1.25;border-left:6px solid var(--acc);padding-left:28px;max-width:24ch}
+.cover{background:var(--pan)}
+.cover .meta{margin-top:auto;font-size:20px;color:var(--mut)}
+.dark{background:#14211f;color:#e8efed}.dark .mut,.dark .src,.dark .src a{color:#a9bab6}.dark h2{color:#fff}.dark .k{color:#4cc2b2}
+/* chart */
+.chart{display:flex;flex-direction:column;gap:18px}
+.row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:16px;font-size:19px}
+.axis{position:relative;height:38px;background:linear-gradient(90deg,transparent calc(25% - 1px),var(--ink) calc(25% - 1px),var(--ink) calc(25% + 1px),transparent calc(25% + 1px))}
+.bar{position:absolute;top:4px;height:30px;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-weight:700;font-size:18px;color:#fff;white-space:nowrap}
+.legend{display:flex;gap:22px;font-size:17px;color:var(--mut)}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.app{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff;text-decoration:none;color:var(--ink)}
+.app b{display:block;font-size:19px;color:var(--tea)}
+.app span{display:block;font-size:15px;line-height:1.35;color:var(--mut);margin-top:4px}
+/* flow */
+.flow{display:flex;align-items:center;gap:14px;margin:8px 0 26px}
+.node{flex:1;border:2px solid var(--tea);border-radius:12px;padding:16px 18px;text-align:center;font-size:19px;background:#fff}
+.node b{display:block;font-size:21px}
+.node.x{border-style:dashed;border-color:var(--bad);color:var(--bad);background:transparent}
+.arr{font-size:30px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:19px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:var(--pan)}td.n{text-align:right;white-space:nowrap}
+/* nav */
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--acc);transition:width .2s}
+#num{position:fixed;right:16px;bottom:12px;color:#a9bab6;font-size:14px}
+#hint{position:fixed;left:16px;bottom:12px;color:#6f817d;font-size:13px}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff;height:auto}
+  #deck{position:static;display:block}
+  .slide{display:flex!important;position:relative;transform:none!important;page-break-after:always;break-after:page}
+  #bar,#num,#hint{display:none}
+}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1 -->
+<section class="slide cover">
+  <p class="k">Catálogo de herramientas IA para la academia · UMH</p>
+  <h1><span style="color:var(--tea)">AprendIA</span><br>Apps de asignatura diseñadas para aprender, no para responder</h1>
+  <p class="mut" style="margin-top:24px;max-width:46ch">Qué dice la evidencia y por qué cada estudiante usa su propia clave de IA.</p>
+  <p class="meta">Fernando Borrás Rocher · Universidad Miguel Hernández de Elche · <a href="https://fborrasumh.github.io/ia/">fborrasumh.github.io/ia</a></p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="k">El punto de partida</p>
+  <h2>Los estudiantes ya estudian con IA. La pregunta es con cuál.</h2>
+  <div class="cols">
+    <div>
+      <p>Un chatbot general resuelve el ejercicio, redacta el trabajo y da el diagnóstico. Eso es lo que hace bien, y es justo lo que impide aprender.</p>
+      <p>Una app de asignatura usa el mismo modelo de IA, pero con otro encargo: hacer que el estudiante piense.</p>
+    </div>
+    <div class="card acc">
+      <h3>Lo que muestra la investigación</h3>
+      <p>El mismo modelo puede <b>mejorar</b> el aprendizaje o <b>empeorarlo</b>. Depende de lo que se le permita hacer.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="k">Evidencia 1 · Ensayo de campo en PNAS (2025)</p>
+  <h2>Un ChatGPT sin restricciones hizo que aprendieran menos</h2>
+  <div class="cols" style="grid-template-columns:1.25fr 1fr">
+    <div class="chart" role="img" aria-label="Cambio frente al grupo sin IA. Práctica con IA: GPT Base +48 %, GPT Tutor +127 %. Examen sin IA: GPT Base −17 %, GPT Tutor sin diferencia significativa.">
+      <div class="legend"><span><i style="background:#7a8b87"></i>GPT Base (ChatGPT sin más)</span><span><i style="background:var(--tea)"></i>GPT Tutor (con salvaguardas)</span></div>
+      <p class="small mut">Cambio en la nota frente al grupo sin IA</p>
+      <div class="row"><span>Práctica<br><span class="mut small">con IA</span></span>
+        <div><div class="axis"><div class="bar" style="left:25%;width:19%;background:#7a8b87">+48 %</div></div>
+        <div class="axis"><div class="bar" style="left:25%;width:50%;background:var(--tea)">+127 %</div></div></div></div>
+      <div class="row"><span>Examen<br><span class="mut small">sin IA</span></span>
+        <div><div class="axis"><div class="bar" style="left:calc(25% - 6.7%);width:6.7%;background:var(--bad);justify-content:flex-end;overflow:visible"><span style="position:absolute;right:calc(100% + 8px);color:var(--bad)">−17 %</span></div></div>
+        <div class="axis"><span style="position:absolute;left:calc(25% + 12px);top:8px;font-weight:700;font-size:18px">≈ 0 (sin diferencia)</span></div></div></div>
+    </div>
+    <div>
+      <p>Casi 1.000 estudiantes de matemáticas de secundaria en Turquía.</p>
+      <p>Con IA durante la práctica, todos mejoraron. Al quitarles la IA en el examen, los del chatbot sin restricciones sacaron <b>peor nota que quienes nunca la tuvieron</b>.</p>
+      <p>Además, no percibían que habían aprendido menos.</p>
+    </div>
+  </div>
+  <p class="src">Bastani, Bastani, Sungu et al. «Generative AI without guardrails can harm learning: Evidence from high school mathematics». <i>PNAS</i> 2025. <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="k">La lección del ensayo</p>
+  <h2>La restricción es la pedagogía</h2>
+  <div class="cols3">
+    <div class="card"><h3>Mismo modelo</h3><p>GPT Base y GPT Tutor usaban el mismo GPT-4. Solo cambiaba el encargo.</p></div>
+    <div class="card"><h3>Pistas, no respuestas</h3><p>GPT Tutor tenía instrucciones de guiar con pistas sin dar la solución.</p></div>
+    <div class="card"><h3>Con el profesorado</h3><p>Recibía las soluciones y los errores típicos de cada problema, aportados por los docentes.</p></div>
+  </div>
+  <p style="margin-top:34px">Con el chatbot libre, la mayoría pedía la respuesta y la copiaba. El tutor que no la daba evitó ese daño.</p>
+  <p class="src">Bastani et al., <i>PNAS</i> 2025.</p>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="k">Evidencia 2 · Ensayo aleatorizado en Harvard (2025)</p>
+  <h2>Un tutor de IA con diseño pedagógico superó a la clase de aprendizaje activo</h2>
+  <div class="cols">
+    <div>
+      <div class="big">&gt; 2×</div>
+      <p style="margin-top:10px">ganancia de aprendizaje con el tutor de IA frente a una clase presencial de aprendizaje activo, en un curso de física.</p>
+      <p class="mut">Mediana de 49 minutos con el tutor frente a 60 en clase. Los estudiantes se sintieron más implicados y motivados.</p>
+    </div>
+    <div class="card">
+      <h3>Principios con los que se diseñó el tutor</h3>
+      <ul><li>Participación activa del estudiante</li><li>Control de la carga cognitiva</li><li>Avance paso a paso por cada parte del problema</li><li>Soluciones escritas por el profesorado para que la IA no se equivoque</li><li>Retroalimentación inmediata y a su ritmo</li></ul>
+    </div>
+  </div>
+  <p class="src">Kestin, Miller, Klales, Milbourne, Ponti. «AI tutoring outperforms in-class active learning». <i>Scientific Reports</i> 2025. <a href="https://doi.org/10.1038/s41598-025-97652-6">doi:10.1038/s41598-025-97652-6</a>. Dos lecciones de un curso; los autores lo plantean como complemento, no sustituto, de la clase.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="k">Evidencia 3 · Metaanálisis previo a la IA generativa (2016)</p>
+  <h2>La tutoría inteligente bien diseñada funciona desde hace años</h2>
+  <div class="cols3" style="align-items:end">
+    <div><div class="big">46/50</div><p>evaluaciones controladas favorables a los sistemas de tutoría inteligente frente a la clase convencional</p></div>
+    <div><div class="big">0,66</div><p>desviaciones típicas de mejora mediana: del percentil 50 al 75</p></div>
+    <div class="card acc"><h3>Matiz importante</h3><p>El efecto fue mucho mayor en los exámenes de la propia asignatura que en los estandarizados: <b>alinear la herramienta con los objetivos de la asignatura</b> es decisivo.</p></div>
+  </div>
+  <p class="src">Kulik y Fletcher. «Effectiveness of Intelligent Tutoring Systems: A Meta-Analytic Review». <i>Review of Educational Research</i> 2016. <a href="https://doi.org/10.3102/0034654315581420">doi:10.3102/0034654315581420</a></p>
+</section>
+
+<!-- 7 -->
+<section class="slide dark">
+  <p class="k">Evidencia 4 · Andrew Ng, diciembre de 2026</p>
+  <p class="quote" style="color:#fff">«La descarga cognitiva lleva a la atrofia cognitiva».</p>
+  <div class="cols" style="margin-top:36px">
+    <p>Los chatbots están diseñados para dar la respuesta y hacer el trabajo por ti. Dejar que la IA piense por ti hace que aprendas y retengas menos.</p>
+    <p>Los «modos estudio» añadidos a un chatbot general no lo corrigen: el incentivo del producto sigue siendo dar la respuesta. Hace falta IA <b>diseñada desde el origen</b> para que la persona aprenda.</p>
+  </div>
+  <p class="src">Andrew Ng, cofundador de Google Brain y Coursera. «We need better ways to use AI to learn». <i>The Batch</i>, 11 dic. 2026. <a href="https://www.deeplearning.ai/the-batch/we-need-better-ways-to-use-ai-to-learn">deeplearning.ai/the-batch</a></p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="k">De la evidencia al diseño</p>
+  <h2>Cada app se encarga con tres partes</h2>
+  <div class="cols3">
+    <div class="card"><h3>1 · Qué recibe</h3><p>Lo que el estudiante escribe o pega: un texto, unos datos, una pregunta, un caso.</p></div>
+    <div class="card"><h3>2 · Qué devuelve</h3><p>La forma exacta de la respuesta: cuántas partes, en qué orden, con qué extensión.</p></div>
+    <div class="card acc"><h3>3 · Qué no hace nunca</h3><p>No dar la solución, no reescribir el trabajo, no revelar el diagnóstico antes de que el estudiante lo proponga.</p></div>
+  </div>
+  <p style="margin-top:30px"><span style="color:var(--bad)">✗</span> «Una app de anatomía» → <span style="color:var(--tea)">✓</span> «Una app que recibe un caso clínico, devuelve tres preguntas de diagnóstico diferencial con pistas graduadas y nunca da el diagnóstico hasta que el estudiante lo propone».</p>
+  <p class="mut small" style="margin-top:12px">La tercera parte es la que convierte la IA en tutor (Bastani). Sin ella, la app es un chatbot con otro nombre.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="k">Qué incorpora cada app de asignatura</p>
+  <h2>Cada principio de la evidencia tiene su traducción en la app</h2>
+  <table>
+    <thead><tr><th>Lo que dice la evidencia</th><th>Cómo se aplica en las apps</th></tr></thead>
+    <tbody>
+      <tr><td>Pistas en lugar de respuestas (Bastani)</td><td>La IA guía, pregunta y da pistas graduadas; la restricción va en cada llamada</td></tr>
+      <tr><td>Contenido aportado por el profesorado (Bastani, Kestin)</td><td>Se construye desde la guía docente, con el profesorado como coautor</td></tr>
+      <tr><td>Paso a paso y a su ritmo (Kestin)</td><td>Práctica adaptativa, casos y simulacros por tema</td></tr>
+      <tr><td>Alineación con la asignatura (Kulik y Fletcher)</td><td>Una app por asignatura, con sus temas y su tipo de examen</td></tr>
+      <tr><td>IA diseñada para aprender (Ng)</td><td>No es un chatbot abierto: cada pantalla tiene un objetivo de aprendizaje</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="k">Ejemplos del catálogo</p>
+  <h2>Apps de asignatura en grados muy distintos</h2>
+  <div class="apps">
+    <a class="app" href="https://fborrasumh.github.io/moleculia/"><b>MoleculIA</b><span>Medicina · Bioquímica I</span></a>
+    <a class="app" href="https://fborrasumh.github.io/endocrinia/"><b>EndocrinIA</b><span>Medicina · Endocrinología y Nutrición (1957)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/familia/"><b>FamilIA</b><span>Medicina · Medicina Familiar, pacientes simulados por voz</span></a>
+    <a class="app" href="https://fborrasumh.github.io/inorganicia/"><b>InorgánicIA</b><span>Farmacia · Química General e Inorgánica (1159)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/ingenia/"><b>IngenIA</b><span>Biotecnología · Ingeniería Genética (1401)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/iushistoria/"><b>IusHistorIA</b><span>Derecho · Historia del Derecho (1193)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/tributia/"><b>TributIA</b><span>Derecho · Asesoramiento y Práctica Tributaria (1453)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/internacional/"><b>Internacional</b><span>ADE · Economía Internacional (2169)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/paradeportia/"><b>ParaDeportIA</b><span>CAFD · Actividad Física y Deportes Adaptados (1618)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/planificaia/"><b>PlanificaIA</b><span>CAFD · un tutor que pregunta pero no escribe por ti</span></a>
+    <a class="app" href="https://fborrasumh.github.io/funcionalia/"><b>FuncionalIA</b><span>Ciencia y Tecnología de los Alimentos (1548)</span></a>
+    <a class="app" href="https://fborrasumh.github.io/finanzia/"><b>FinanzIA</b><span>MBA · Dirección Económica-Financiera (3216)</span></a>
+  </div>
+  <p class="src">Catálogo completo, con DOI de Zenodo para cada app: <a href="https://fborrasumh.github.io/ia/">fborrasumh.github.io/ia</a></p>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <p class="k">La clave de IA del estudiante</p>
+  <h2>Cada estudiante pone su propia clave de API</h2>
+  <div class="flow">
+    <div class="node"><b>App en el navegador</b>la clave se guarda solo en el navegador del estudiante</div>
+    <div class="arr">→</div>
+    <div class="node x"><b>Sin servidor intermedio</b>ni cuenta, ni base de datos de la universidad</div>
+    <div class="arr">→</div>
+    <div class="node"><b>Proveedor de IA</b>OpenAI, Google Gemini o Anthropic Claude</div>
+  </div>
+  <div class="cols">
+    <p>La clave es como una <b>tarjeta de prepago</b>: la app la usa para encargar el trabajo al modelo y el proveedor cobra solo lo que se gasta, normalmente céntimos.</p>
+    <p class="mut">No es una suscripción a ChatGPT o a Claude: se crea en la plataforma para desarrolladores de cada empresa. Google ofrece una capa gratuita con límites, suficiente para probar.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <p class="k">Costes controlados</p>
+  <h2>Nadie paga más de lo que decide</h2>
+  <div class="cols" style="grid-template-columns:1fr 1.1fr">
+    <div>
+      <ul>
+        <li><b>Saldo de prepago</b> pequeño (p. ej. 5 €): cuando se acaba, deja de funcionar sin cobrar más.</li>
+        <li><b>Límite de gasto mensual</b> fijado por el propio estudiante en su proveedor.</li>
+        <li><b>La universidad no asume una factura de IA</b> abierta ni gestiona una clave compartida que pueda filtrarse o agotarse.</li>
+        <li>Cada estudiante <b>ve lo que gasta</b> y elige el modelo.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Ejemplo ilustrativo</th><th class="n">Modelo económico</th><th class="n">Modelo intermedio</th></tr></thead>
+        <tbody>
+          <tr><td>Precio por millón de tokens (entrada / salida)</td><td class="n">0,10 / 0,50 $</td><td class="n">2 / 10 $</td></tr>
+          <tr><td>Una interacción con el tutor</td><td class="n">≈ 0,0005 $</td><td class="n">≈ 0,009 $</td></tr>
+          <tr><td>1.000 interacciones</td><td class="n"><b>≈ 0,45 $</b></td><td class="n"><b>≈ 9 $</b></td></tr>
+        </tbody>
+      </table>
+      <p class="small mut" style="margin-top:10px">Supuesto: unos 2.000 tokens de entrada y 500 de salida por interacción. Tarifas base de finales de 2026 recogidas en el catálogo (p. ej. GPT-6 Luna o Claude Haiku 5.5, y Claude Sonnet 5.5).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide cover">
+  <p class="k">En resumen</p>
+  <h2>Misma IA, otro encargo</h2>
+  <div class="cols3">
+    <div class="card"><h3>La evidencia</h3><p>El chatbot libre resta aprendizaje; el tutor con restricciones evita ese daño y, bien diseñado, puede duplicar lo aprendido.</p></div>
+    <div class="card"><h3>El diseño</h3><p>Una app por asignatura, desde la guía docente, con el profesorado y con una restricción que el estudiante no puede desactivar.</p></div>
+    <div class="card acc"><h3>El coste</h3><p>Clave propia del estudiante, prepago y límite mensual: céntimos por sesión y sin factura para la universidad.</p></div>
+  </div>
+  <p class="src" style="font-size:14px">Referencias: Bastani et al., <i>PNAS</i> 2025 · Kestin et al., <i>Scientific Reports</i> 2025 · Kulik y Fletcher, <i>Review of Educational Research</i> 2016 · Ng, <i>The Batch</i>, 11 dic. 2026 · Catálogo: <a href="https://fborrasumh.github.io/ia/">fborrasumh.github.io/ia</a></p>
+</section>
+
+</div>
+<div id="bar"></div><div id="num"></div><div id="hint">← → para avanzar · F pantalla completa</div>
+<script>
+const S=[...document.querySelectorAll('.slide')];let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720)*.98;S.forEach(x=>x.style.transform=`scale(${s})`)}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((x,k)=>x.classList.toggle('on',k===i));document.getElementById('num').textContent=`${i+1} / ${S.length}`;document.getElementById('bar').style.width=`${(i+1)/S.length*100}%`;history.replaceState(null,'','#'+(i+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))go(i-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(i+(d<0?1:-1));x0=null});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/3?1:-1))});
+addEventListener('resize',fit);fit();go(i);
+</script>
+</body>
+</html>
