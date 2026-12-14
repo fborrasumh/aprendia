@@ -57,6 +57,7 @@ ul{padding-left:1.1em}li+li{margin-top:8px}
 .node.x{border-style:dashed;border-color:var(--bad);color:var(--bad);background:transparent}
 .arr{font-size:30px;color:var(--mut)}
 table{border-collapse:collapse;width:100%;font-size:19px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:var(--pan)}td.n{text-align:right;white-space:nowrap}
+.t3{width:100%;border-collapse:collapse;font-size:20px}.t3 th,.t3 td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.t3 th{background:var(--pan);font-size:19px;text-align:center}.t3 th:first-child{background:transparent}.t3 span{font-size:14.5px;font-weight:400;color:var(--mut)}.t3 .c{text-align:center;font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}.t3 .up{color:var(--tea)}.t3 .down{color:var(--bad)}.t3 .down span{color:var(--bad)}.t3 tr.exam td{background:#fff6f1}.t3 td{padding:7px 14px}.t3 .c span{font-family:Inter,system-ui,sans-serif}.t3c .card{padding:12px 16px}.t3c .card p{font-size:16.5px;line-height:1.4}
 /* nav */
 #bar{position:fixed;left:0;bottom:0;height:4px;background:var(--acc);transition:width .2s}
 #num{position:fixed;right:16px;bottom:12px;color:#a9bab6;font-size:14px}
@@ -100,25 +101,22 @@ table{border-collapse:collapse;width:100%;font-size:19px}th,td{text-align:left;p
 <!-- 3 -->
 <section class="slide">
   <p class="k">Evidencia 1 · Ensayo de campo en PNAS (2025)</p>
-  <h2>Un ChatGPT sin restricciones hizo que aprendieran menos</h2>
-  <div class="cols" style="grid-template-columns:1.25fr 1fr">
-    <div class="chart" role="img" aria-label="Cambio frente al grupo sin IA. Práctica con IA: GPT Base +48 %, GPT Tutor +127 %. Examen sin IA: GPT Base −17 %, GPT Tutor sin diferencia significativa.">
-      <div class="legend"><span><i style="background:#7a8b87"></i>GPT Base (ChatGPT sin más)</span><span><i style="background:var(--tea)"></i>GPT Tutor (con salvaguardas)</span></div>
-      <p class="small mut">Cambio en la nota frente al grupo sin IA</p>
-      <div class="row"><span>Práctica<br><span class="mut small">con IA</span></span>
-        <div><div class="axis"><div class="bar" style="left:25%;width:19%;background:#7a8b87">+48 %</div></div>
-        <div class="axis"><div class="bar" style="left:25%;width:50%;background:var(--tea)">+127 %</div></div></div></div>
-      <div class="row"><span>Examen<br><span class="mut small">sin IA</span></span>
-        <div><div class="axis"><div class="bar" style="left:calc(25% - 6.7%);width:6.7%;background:var(--bad);justify-content:flex-end;overflow:visible"><span style="position:absolute;right:calc(100% + 8px);color:var(--bad)">−17 %</span></div></div>
-        <div class="axis"><span style="position:absolute;left:calc(25% + 12px);top:8px;font-weight:700;font-size:18px">≈ 0 (sin diferencia)</span></div></div></div>
-    </div>
-    <div>
-      <p>Casi 1.000 estudiantes de matemáticas de secundaria en Turquía.</p>
-      <p>Con IA durante la práctica, todos mejoraron. Al quitarles la IA en el examen, los del chatbot sin restricciones sacaron <b>peor nota que quienes nunca la tuvieron</b>.</p>
-      <p>Además, no percibían que habían aprendido menos.</p>
-    </div>
+  <h2 style="max-width:none;font-size:36px;margin-bottom:10px">Con ChatGPT sin límites practicaron mejor… pero aprendieron menos</h2>
+  <p class="small mut" style="margin-bottom:16px">Casi 1.000 estudiantes de matemáticas de secundaria en Turquía, en tres grupos. Primero practicaron ejercicios del temario; después hicieron un examen <b>sin IA</b> para medir lo aprendido.</p>
+  <table class="t3">
+    <thead><tr><th></th><th>Sin IA<br><span>grupo de referencia</span></th><th>GPT Base<br><span>ChatGPT tal cual</span></th><th>GPT Tutor<br><span>da pistas, no la respuesta</span></th></tr></thead>
+    <tbody>
+      <tr><td><b>1 · Práctica con IA</b><br><span>nota en los ejercicios</span></td><td class="c mut">—</td><td class="c up">+48 %</td><td class="c up">+127 %</td></tr>
+      <tr class="exam"><td><b>2 · Examen sin IA</b><br><span>lo que de verdad aprendieron</span></td><td class="c mut">—</td><td class="c down">−17 %<br><span>peor que sin IA</span></td><td class="c">≈ 0<br><span>igual que sin IA</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small mut" style="margin-top:6px;font-size:15px">Porcentajes: cambio en la nota respecto al grupo sin IA.</p>
+  <div class="cols3 t3c" style="margin-top:10px;gap:16px">
+    <div class="card"><p><b>La práctica engaña:</b> con la IA delante, la nota sube en los dos grupos.</p></div>
+    <div class="card acc"><p><b>El chatbot libre resta:</b> la mayoría le pedía la respuesta y la copiaba, y no se dieron cuenta de que habían aprendido menos.</p></div>
+    <div class="card"><p><b>El tutor protege:</b> el mismo GPT-4, con pistas en lugar de respuestas, no causó ese daño.</p></div>
   </div>
-  <p class="src">Bastani, Bastani, Sungu et al. «Generative AI without guardrails can harm learning: Evidence from high school mathematics». <i>PNAS</i> 2025. <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></p>
+  <p class="src" style="padding-top:8px">Bastani, Bastani, Sungu et al. «Generative AI without guardrails can harm learning: Evidence from high school mathematics». <i>PNAS</i> 2025. <a href="https://doi.org/10.1073/pnas.2422633122">doi:10.1073/pnas.2422633122</a></p>
 </section>
 
 <!-- 4 -->
