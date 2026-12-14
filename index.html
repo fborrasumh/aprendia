@@ -57,7 +57,7 @@ ul{padding-left:1.1em}li+li{margin-top:8px}
 .node.x{border-style:dashed;border-color:var(--bad);color:var(--bad);background:transparent}
 .arr{font-size:30px;color:var(--mut)}
 table{border-collapse:collapse;width:100%;font-size:19px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:var(--pan)}td.n{text-align:right;white-space:nowrap}
-.t3{width:100%;border-collapse:collapse;font-size:20px}.t3 th,.t3 td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.t3 th{background:var(--pan);font-size:19px;text-align:center}.t3 th:first-child{background:transparent}.t3 span{font-size:14.5px;font-weight:400;color:var(--mut)}.t3 .c{text-align:center;font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}.t3 .up{color:var(--tea)}.t3 .down{color:var(--bad)}.t3 .down span{color:var(--bad)}.t3 tr.exam td{background:#fff6f1}.t3 td{padding:7px 14px}.t3 .c span{font-family:Inter,system-ui,sans-serif}.t3c .card{padding:12px 16px}.t3c .card p{font-size:16.5px;line-height:1.4}
+.t3{width:100%;border-collapse:collapse;font-size:20px}.t3 th,.t3 td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.t3 th{background:var(--pan);font-size:19px;text-align:center}.t3 th:first-child{background:transparent}.t3 span{font-size:14.5px;font-weight:400;color:var(--mut)}.t3 .c{text-align:center;font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;line-height:1.1}.t3 .up{color:var(--tea)}.t3 .down{color:var(--bad)}.t3 .down span{color:var(--bad)}.t3 tr.exam td{background:#fff6f1}.t3 td{padding:7px 14px}.t3 .c span{font-family:Inter,system-ui,sans-serif}.t5 td{text-align:center;font-size:18px}.t5 td:first-child{text-align:left}.t5 td.ia{background:var(--pan);color:var(--tea);font-weight:700}.t3c .card{padding:12px 16px}.t3c .card p{font-size:16.5px;line-height:1.4}
 /* nav */
 #bar{position:fixed;left:0;bottom:0;height:4px;background:var(--acc);transition:width .2s}
 #num{position:fixed;right:16px;bottom:12px;color:#a9bab6;font-size:14px}
@@ -135,19 +135,30 @@ table{border-collapse:collapse;width:100%;font-size:19px}th,td{text-align:left;p
 <!-- 5 -->
 <section class="slide">
   <p class="k">Evidencia 2 · Ensayo aleatorizado en Harvard (2025)</p>
-  <h2>Un tutor de IA con diseño pedagógico superó a la clase de aprendizaje activo</h2>
-  <div class="cols">
-    <div>
-      <div class="big">&gt; 2×</div>
-      <p style="margin-top:10px">ganancia de aprendizaje con el tutor de IA frente a una clase presencial de aprendizaje activo, en un curso de física.</p>
-      <p class="mut">Mediana de 49 minutos con el tutor frente a 60 en clase. Los estudiantes se sintieron más implicados y motivados.</p>
-    </div>
-    <div class="card">
-      <h3>Principios con los que se diseñó el tutor</h3>
-      <ul><li>Participación activa del estudiante</li><li>Control de la carga cognitiva</li><li>Avance paso a paso por cada parte del problema</li><li>Soluciones escritas por el profesorado para que la IA no se equivoque</li><li>Retroalimentación inmediata y a su ritmo</li></ul>
-    </div>
+  <h2 style="max-width:none;font-size:36px;margin-bottom:10px">Un tutor de IA bien diseñado enseñó más que una buena clase activa</h2>
+  <p class="small mut" style="margin-bottom:14px">194 estudiantes de un curso de física, en dos grupos por sorteo. Cada estudiante recibió una lección con el tutor de IA en casa y otra en clase, y se cambiaron de forma a la semana siguiente. Antes y después de cada lección hicieron un examen corto.</p>
+  <div class="cols" style="grid-template-columns:1fr 1.15fr;gap:28px">
+    <div><p class="small mut" style="font-size:15px;margin-bottom:6px">Diseño cruzado: todos prueban las dos formas</p><table class="t3 t5">
+      <thead><tr><th></th><th>Semana 1<br><span>tensión superficial</span></th><th>Semana 2<br><span>fluidos</span></th></tr></thead>
+      <tbody>
+        <tr><td><b>Grupo 1</b></td><td class="ia">Tutor de IA</td><td>Clase</td></tr>
+        <tr><td><b>Grupo 2</b></td><td>Clase</td><td class="ia">Tutor de IA</td></tr>
+      </tbody>
+    </table></div>
+    <table class="t3">
+      <thead><tr><th></th><th>Clase de aprendizaje activo</th><th>Tutor de IA</th></tr></thead>
+      <tbody>
+        <tr><td><b>Ganancia de aprendizaje</b><br><span>mediana, antes → después</span></td><td class="c">+0,75<br><span>2,75 → 3,5</span></td><td class="c up">+1,75<br><span>2,75 → 4,5</span></td></tr>
+        <tr><td><b>Tiempo</b></td><td class="c" style="font-size:24px">60 min</td><td class="c up" style="font-size:24px">49 min<br><span>mediana</span></td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="src">Kestin, Miller, Klales, Milbourne, Ponti. «AI tutoring outperforms in-class active learning». <i>Scientific Reports</i> 2025. <a href="https://doi.org/10.1038/s41598-025-97652-6">doi:10.1038/s41598-025-97652-6</a>. Dos lecciones de un curso; los autores lo plantean como complemento, no sustituto, de la clase.</p>
+  <div class="cols3 t3c" style="margin-top:14px;gap:16px">
+    <div class="card"><p><b>Más del doble de aprendizaje</b> en menos tiempo, y se sintieron más implicados y motivados.</p></div>
+    <div class="card"><p><b>Diseño pedagógico:</b> aprendizaje activo, poca carga cognitiva, paso a paso y soluciones escritas por el profesorado.</p></div>
+    <div class="card acc"><p><b>No sustituye la clase:</b> los autores lo proponen para preparar la sesión presencial, como en el aula invertida.</p></div>
+  </div>
+  <p class="src" style="padding-top:8px">Kestin, Miller, Klales, Milbourne, Ponti. «AI tutoring outperforms in-class active learning». <i>Scientific Reports</i> 2025. <a href="https://doi.org/10.1038/s41598-025-97652-6">doi:10.1038/s41598-025-97652-6</a></p>
 </section>
 
 <!-- 6 -->
